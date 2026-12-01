@@ -29,7 +29,7 @@ a{color:inherit}
 html:not(.en) [data-en],html.en [data-es]{display:none!important}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1040px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none}.brand img{width:36px;height:36px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none}.brand img{width:34px;height:34px;border-radius:10px}
 .tr{display:flex;align-items:center;gap:10px}.lang{position:relative}.lang .cur{display:flex;align-items:center;gap:2px;height:36px;padding:0 8px 0 14px;border:0;border-radius:99px;background:var(--cell);color:var(--ink);font:500 14px Fredoka,system-ui;cursor:pointer}.lang .cur svg{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.lang.open .cur svg{transform:rotate(180deg)}.lang .dd{position:absolute;right:0;top:calc(100% + 6px);min-width:130px;background:var(--card);border-radius:14px;padding:6px;box-shadow:0 8px 28px rgba(30,26,77,.16);display:none;z-index:20}.lang.open .dd{display:block}
 .lang .dd button{display:block;width:100%;text-align:left;border:0;background:none;font:500 15px Fredoka,system-ui;padding:9px 12px;border-radius:10px;color:var(--ink);cursor:pointer}.lang .dd button:hover{background:var(--cell)}
 .lang .dd button.on{display:none}
@@ -62,7 +62,7 @@ html:not(.en) [data-en],html.en [data-es]{display:none!important}
 .soc a{width:40px;height:40px;border-radius:50%;background:var(--cell);display:flex;align-items:center;justify-content:center;transition:transform .15s}.soc a:hover{transform:translateY(-2px)}
 .soc svg{width:21px;height:21px;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.soc svg .dot{fill:var(--acc)}
 .soc-t{margin-top:0;gap:6px}.soc-t a{width:36px;height:36px}.soc-t svg{width:19px;height:19px}.soc-s{margin-top:0;gap:6px}.soc-s a{width:32px;height:32px}.soc-s svg{width:17px;height:17px}
-.brand{white-space:nowrap}@media(max-width:380px){.top{padding:14px 14px}.tr{gap:6px}.soc-t{gap:4px}.soc-t a{width:32px;height:32px}.soc-t svg{width:17px;height:17px}.lang .cur{height:32px;padding:0 4px 0 11px}.brand{font-size:15px}}
+.brand{white-space:nowrap}@media(max-width:380px){.top{padding:14px 14px}.tr{gap:6px}.soc-t{gap:4px}.soc-t a{width:32px;height:32px}.soc-t svg{width:17px;height:17px}.lang .cur{height:32px;padding:0 4px 0 11px}.brand{font-size:15px}.brand img{width:30px;height:30px;border-radius:9px}}
 .foot{padding:30px 20px 40px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;max-width:1040px;margin:0 auto;flex-wrap:wrap;gap:10px}
 @media(min-width:820px){
  .hero{grid-template-columns:1.1fr .9fr}
@@ -72,7 +72,7 @@ html:not(.en) [data-en],html.en [data-es]{display:none!important}
 }
 
 /* proposal: sizes closer to the game */
-.brand{font-size:16px}.brand img{width:30px;height:30px;border-radius:9px}
+.brand{font-size:16px}.brand img{width:34px;height:34px;border-radius:10px}
 .hero h1{font-size:28px;line-height:1.12}@media(min-width:820px){.hero h1{font-size:34px}}
 .chips{margin:12px 0 14px}.chips b{font-size:12px;padding:6px 11px}
 .lead{font-size:15px;margin-bottom:16px}
@@ -85,6 +85,7 @@ html:not(.en) [data-en],html.en [data-es]{display:none!important}
 .shots img{width:180px}
 .pill{height:46px;font-size:15px;padding:0 22px}
 .foot{font-size:12px}
+@media(max-width:380px){.brand{font-size:15px}.brand img{width:30px;height:30px;border-radius:9px}}
 </style>
 </head>
 <body>
