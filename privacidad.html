@@ -17,9 +17,9 @@ a{color:var(--acc)}
 header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 19px Fredoka,system-ui}
 .brand img{width:36px;height:36px;border-radius:10px}
-.lang{display:flex;background:var(--cell);border-radius:99px;padding:3px}
-.lang button{border:0;background:none;color:var(--mut);font:500 14px Fredoka,system-ui;padding:6px 12px;border-radius:99px;cursor:pointer}
-.lang button.on{background:var(--card);color:var(--ink)}
+.lang{position:relative}.lang .cur{display:flex;align-items:center;gap:2px;height:36px;padding:0 8px 0 14px;border:0;border-radius:99px;background:var(--cell);color:var(--ink);font:500 14px Fredoka,system-ui;cursor:pointer}.lang .cur svg{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.lang.open .cur svg{transform:rotate(180deg)}.lang .dd{position:absolute;right:0;top:calc(100% + 6px);min-width:130px;background:var(--card);border-radius:14px;padding:6px;box-shadow:0 8px 28px rgba(30,26,77,.16);display:none;z-index:20}.lang.open .dd{display:block}
+.lang .dd button{display:block;width:100%;text-align:left;border:0;background:none;font:500 15px Fredoka,system-ui;padding:9px 12px;border-radius:10px;color:var(--ink);cursor:pointer}.lang .dd button:hover{background:var(--cell)}
+.lang .dd button.on{display:none}
 .doc{background:var(--card);border-radius:28px;padding:26px 22px 14px;margin-top:14px}
 h1{font:600 clamp(30px,6vw,44px)/1.1 Fredoka,system-ui;margin:0 0 6px}
 .date{color:var(--mut);margin:0 0 22px}
@@ -35,7 +35,7 @@ body{font-size:15px}.brand{font-size:16px}.brand img{width:30px;height:30px}h1{f
 <body>
 <div class="wrap">
 <header><a class="brand" href="index.html"><img src="img/icon.png" alt="">Slimos Games</a>
-<div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div></header>
+<div class="lang"><button class="cur" aria-haspopup="true" aria-label="Idioma / Language"><span>ES</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><div class="dd"><button data-l="es">Español</button><button data-l="en">English</button></div></div></header>
 
 <div class="doc" data-es>
 <h1>Política de privacidad</h1>
@@ -108,9 +108,10 @@ body{font-size:15px}.brand{font-size:16px}.brand img{width:30px;height:30px}h1{f
  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
  var l=saved||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
  function set(x){document.documentElement.classList.toggle('en',x==='en');document.documentElement.lang=x;
-  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===x)});
+  document.querySelectorAll('.lang [data-l]').forEach(function(b){b.classList.toggle('on',b.dataset.l===x)});var c=document.querySelector('.lang .cur span');if(c)c.textContent=x.toUpperCase();
   document.title=x==='en'?'Privacy · Slimos Games':'Privacidad · Slimos Games'}
- document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}}});
+ var lg=document.querySelector('.lang');lg.querySelector('.cur').onclick=function(e){e.stopPropagation();lg.classList.toggle('open')};document.addEventListener('click',function(){lg.classList.remove('open')});
+ document.querySelectorAll('.lang [data-l]').forEach(function(b){b.onclick=function(){set(b.dataset.l);lg.classList.remove('open');try{localStorage.setItem('lang',b.dataset.l)}catch(e){}}});
  set(l);
 })();
 </script>
